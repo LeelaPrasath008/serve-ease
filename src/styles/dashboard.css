@@ -1480,3 +1480,99 @@
   .stats-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid { gap: 22px; }
 }
+
+
+/* ServeEase motion layer: dashboard page transitions, staggered content and micro-interactions */
+@keyframes sePageEnter { from { opacity: 0; transform: translateY(22px) scale(.992); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes seSoftFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+@keyframes seGlowPulse { 0%,100% { box-shadow: 0 0 0 rgba(190,160,93,0); } 50% { box-shadow: 0 10px 34px rgba(190,160,93,.10); } }
+@keyframes seShimmer { from { background-position: -220% 0; } to { background-position: 220% 0; } }
+.dashboard-content > * { animation: sePageEnter .62s cubic-bezier(.2,.75,.25,1) both; }
+.dashboard-content .page-heading { animation-delay: .04s; }
+.dashboard-content .welcome-banner { animation: sePageEnter .7s .08s both, seGlowPulse 5s 1s ease-in-out infinite; }
+.dashboard-content .stats-grid > *, .dashboard-content .provider-grid > *, .dashboard-content .quick-category-grid > *, .dashboard-content .booking-list > *, .dashboard-content .management-list > * { animation: sePageEnter .58s cubic-bezier(.2,.75,.25,1) both; }
+.dashboard-content .stats-grid > *:nth-child(1), .dashboard-content .provider-grid > *:nth-child(1), .dashboard-content .quick-category-grid > *:nth-child(1), .dashboard-content .booking-list > *:nth-child(1), .dashboard-content .management-list > *:nth-child(1) { animation-delay: .08s; }
+.dashboard-content .stats-grid > *:nth-child(2), .dashboard-content .provider-grid > *:nth-child(2), .dashboard-content .quick-category-grid > *:nth-child(2), .dashboard-content .booking-list > *:nth-child(2), .dashboard-content .management-list > *:nth-child(2) { animation-delay: .15s; }
+.dashboard-content .stats-grid > *:nth-child(3), .dashboard-content .provider-grid > *:nth-child(3), .dashboard-content .quick-category-grid > *:nth-child(3), .dashboard-content .booking-list > *:nth-child(3), .dashboard-content .management-list > *:nth-child(3) { animation-delay: .22s; }
+.dashboard-content .stats-grid > *:nth-child(4), .dashboard-content .provider-grid > *:nth-child(4), .dashboard-content .quick-category-grid > *:nth-child(4), .dashboard-content .booking-list > *:nth-child(4), .dashboard-content .management-list > *:nth-child(4) { animation-delay: .29s; }
+.dashboard-content .panel, .dashboard-content .stat-card, .dashboard-content .provider-card, .dashboard-content button, .sidebar-nav a { transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease, background .28s ease; }
+.dashboard-content .panel:hover, .dashboard-content .stat-card:hover, .dashboard-content .provider-card:hover { transform: translateY(-5px); box-shadow: 0 18px 42px rgba(0,0,0,.18); }
+.dashboard-content button:not(:disabled):active { transform: scale(.975); }
+.sidebar-nav a { position: relative; overflow: hidden; }
+.sidebar-nav a::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 3px; background: #d2b66f; transform: scaleY(0); transition: transform .25s ease; }
+.sidebar-nav a.active::before { transform: scaleY(1); }
+.dashboard-topbar { animation: sePageEnter .55s .12s both; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+
+/* ===== ServeEase visible motion upgrade (customer / provider / admin) ===== */
+@keyframes seAmbientFloatA { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(24px,-18px,0) scale(1.08); } }
+@keyframes seAmbientFloatB { 0%,100% { transform: translate3d(0,0,0) scale(1); } 50% { transform: translate3d(-20px,22px,0) scale(1.06); } }
+@keyframes seHeadingReveal { from { opacity: 0; transform: translate3d(0,24px,0); filter: blur(5px); } to { opacity: 1; transform: translate3d(0,0,0); filter: blur(0); } }
+@keyframes seCardReveal { from { opacity: 0; transform: translate3d(0,30px,0) scale(.965); } to { opacity: 1; transform: translate3d(0,0,0) scale(1); } }
+@keyframes seBorderGlow { 0%,100% { border-color: rgba(198,166,107,.16); } 50% { border-color: rgba(198,166,107,.55); } }
+@keyframes seButtonShine { 0% { transform: translateX(-160%) skewX(-20deg); } 65%,100% { transform: translateX(240%) skewX(-20deg); } }
+@keyframes seIconBob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-4px) rotate(-4deg); } }
+
+.dashboard-shell { position: relative; isolation: isolate; overflow: hidden; }
+.dashboard-shell::before,
+.dashboard-shell::after { content: ''; position: fixed; z-index: -1; pointer-events: none; width: 340px; height: 340px; border-radius: 50%; filter: blur(85px); opacity: .16; }
+.dashboard-shell::before { top: 5%; right: 7%; background: #2a9b70; animation: seAmbientFloatA 13s ease-in-out infinite; }
+.dashboard-shell::after { bottom: 2%; left: 28%; background: #c6a66b; opacity: .10; animation: seAmbientFloatB 16s ease-in-out infinite; }
+.dashboard-main { position: relative; }
+.dashboard-content { position: relative; }
+.dashboard-content > .page-heading,
+.dashboard-content > .content-heading,
+.dashboard-content > .section-topline { animation: seHeadingReveal .8s cubic-bezier(.2,.8,.2,1) both; }
+.dashboard-content .welcome-banner { position: relative; overflow: hidden; animation: seCardReveal .85s .08s cubic-bezier(.2,.8,.2,1) both, seBorderGlow 6s 1s ease-in-out infinite; }
+.dashboard-content .welcome-banner::after { content: ''; position: absolute; top: -60%; left: -35%; width: 32%; height: 220%; background: linear-gradient(90deg,transparent,rgba(255,255,255,.075),transparent); transform: rotate(18deg); animation: seButtonShine 8s 1s ease-in-out infinite; pointer-events: none; }
+.dashboard-content .stats-grid > *,
+.dashboard-content .provider-grid > *,
+.dashboard-content .quick-category-grid > *,
+.dashboard-content .booking-list > *,
+.dashboard-content .management-list > *,
+.dashboard-content .admin-overview-grid > * { animation: seCardReveal .72s cubic-bezier(.2,.8,.2,1) both; }
+.dashboard-content .stats-grid > *:nth-child(1), .dashboard-content .provider-grid > *:nth-child(1), .dashboard-content .quick-category-grid > *:nth-child(1), .dashboard-content .booking-list > *:nth-child(1), .dashboard-content .management-list > *:nth-child(1), .dashboard-content .admin-overview-grid > *:nth-child(1) { animation-delay: .08s; }
+.dashboard-content .stats-grid > *:nth-child(2), .dashboard-content .provider-grid > *:nth-child(2), .dashboard-content .quick-category-grid > *:nth-child(2), .dashboard-content .booking-list > *:nth-child(2), .dashboard-content .management-list > *:nth-child(2), .dashboard-content .admin-overview-grid > *:nth-child(2) { animation-delay: .17s; }
+.dashboard-content .stats-grid > *:nth-child(3), .dashboard-content .provider-grid > *:nth-child(3), .dashboard-content .quick-category-grid > *:nth-child(3), .dashboard-content .booking-list > *:nth-child(3), .dashboard-content .management-list > *:nth-child(3), .dashboard-content .admin-overview-grid > *:nth-child(3) { animation-delay: .26s; }
+.dashboard-content .stats-grid > *:nth-child(4), .dashboard-content .provider-grid > *:nth-child(4), .dashboard-content .quick-category-grid > *:nth-child(4), .dashboard-content .booking-list > *:nth-child(4), .dashboard-content .management-list > *:nth-child(4), .dashboard-content .admin-overview-grid > *:nth-child(4) { animation-delay: .35s; }
+.dashboard-content .panel,
+.dashboard-content .stat-card,
+.dashboard-content .provider-card,
+.dashboard-content .quick-category,
+.dashboard-content .management-row,
+.dashboard-content .booking-card { transform-origin: center bottom; transition: transform .38s cubic-bezier(.2,.8,.2,1), box-shadow .38s ease, border-color .38s ease, background .38s ease; }
+.dashboard-content .panel:hover,
+.dashboard-content .stat-card:hover,
+.dashboard-content .provider-card:hover,
+.dashboard-content .quick-category:hover,
+.dashboard-content .management-row:hover,
+.dashboard-content .booking-card:hover { transform: translateY(-8px) scale(1.012); box-shadow: 0 22px 48px rgba(0,0,0,.25), 0 0 0 1px rgba(198,166,107,.14); border-color: rgba(198,166,107,.42); }
+.dashboard-content .stat-card > span,
+.dashboard-content .quick-category > span:first-child { transition: transform .35s ease; }
+.dashboard-content .stat-card:hover > span { animation: seIconBob .65s ease-in-out; }
+.dashboard-content button:not(:disabled),
+.dashboard-content .btn,
+.sidebar-nav a,
+.logout-button { position: relative; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease, filter .25s ease, background .25s ease; }
+.dashboard-content button:not(:disabled):hover,
+.dashboard-content .btn:hover,
+.logout-button:hover { filter: brightness(1.12); box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+.dashboard-content button:not(:disabled):active,
+.dashboard-content .btn:active { transform: scale(.96); }
+.dashboard-content .btn-primary::after { content: ''; position: absolute; top: -40%; left: 0; width: 38%; height: 180%; background: linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent); transform: translateX(-160%) skewX(-20deg); }
+.dashboard-content .btn-primary:hover::after { animation: seButtonShine .8s ease; }
+.sidebar-nav a:hover { transform: translateX(5px); }
+.sidebar-nav a.active { box-shadow: inset 3px 0 #d2b66f, 0 8px 24px rgba(0,0,0,.12); }
+.dashboard-topbar { backdrop-filter: blur(16px); }
+.notification-button { transition: transform .25s ease, color .25s ease; }
+.notification-button:hover { transform: rotate(-10deg) scale(1.12); color: #e4c98d; }
+.status-pill, .role-pill { animation: seBorderGlow 5s ease-in-out infinite; }
+
+@media (max-width: 760px) {
+  .dashboard-shell::before, .dashboard-shell::after { width: 220px; height: 220px; filter: blur(65px); opacity: .12; }
+  .dashboard-content .panel:hover, .dashboard-content .stat-card:hover, .dashboard-content .provider-card:hover, .dashboard-content .quick-category:hover, .dashboard-content .management-row:hover, .dashboard-content .booking-card:hover { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-shell::before, .dashboard-shell::after, .dashboard-content *, .dashboard-topbar { animation: none !important; }
+  .dashboard-content .panel:hover, .dashboard-content .stat-card:hover, .dashboard-content .provider-card:hover, .dashboard-content .quick-category:hover, .dashboard-content .management-row:hover, .dashboard-content .booking-card:hover { transform: none; }
+}

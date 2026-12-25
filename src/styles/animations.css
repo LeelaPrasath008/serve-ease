@@ -34,3 +34,11 @@
   transform: translateY(-8px);
   border-color: rgba(53,209,138,.45);
 }
+
+
+@keyframes seFadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes seSlideIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes seDrift { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-10px,0); } }
+.animate-in { animation: seSlideIn .75s cubic-bezier(.2,.75,.25,1) both; }
+.animate-drift { animation: seDrift 6s ease-in-out infinite; }
+button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }

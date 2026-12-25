@@ -8,6 +8,7 @@ import {
   ClipboardList, MessageSquareWarning, LogOut, Bell, Menu, X
 } from "lucide-react";
 import { useState } from "react";
+import { motion } from "motion/react";
 
 const configs = {
   customer: {
@@ -54,8 +55,8 @@ export default function DashboardLayout({ role }) {
   };
 
   return (
-    <div className="dashboard-shell">
-      <aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`}>
+    <motion.div className="dashboard-shell" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.45 }}>
+      <motion.aside className={`sidebar ${mobileOpen ? "sidebar-open" : ""}`} initial={{ x: -24, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ duration: 0.55, ease: "easeOut" }}>
         <div className="sidebar-brand"><Logo /></div>
         <p className="sidebar-caption">{config.title}</p>
         <nav className="sidebar-nav">
@@ -72,11 +73,11 @@ export default function DashboardLayout({ role }) {
           </div>
           <button className="logout-button" onClick={leave}><LogOut size={18} /> Sign out</button>
         </div>
-      </aside>
+      </motion.aside>
 
       {mobileOpen && <button className="sidebar-scrim" onClick={() => setMobileOpen(false)} aria-label="Close menu" />}
 
-      <main className="dashboard-main">
+      <motion.main className="dashboard-main" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.08 }}>
         <header className="dashboard-topbar">
           <button className="mobile-menu-button" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle navigation">
             {mobileOpen ? <X /> : <Menu />}
@@ -87,8 +88,8 @@ export default function DashboardLayout({ role }) {
             <div className="topbar-avatar">{(user?.name || role).slice(0, 1).toUpperCase()}</div>
           </div>
         </header>
-        <div className="dashboard-content"><Outlet /></div>
-      </main>
-    </div>
+        <motion.div className="dashboard-content" key={window.location.pathname} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.42, ease: "easeOut" }}><Outlet /></motion.div>
+      </motion.main>
+    </motion.div>
   );
 }
