@@ -1,0 +1,36 @@
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(35px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 15px rgba(53,209,138,.08); }
+  50% { box-shadow: 0 0 35px rgba(53,209,138,.22); }
+}
+
+.animate-up {
+  animation: fadeUp .8s ease both;
+}
+
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-glow {
+  animation: glow 3s ease-in-out infinite;
+}
+
+.interactive-card {
+  transition: transform .3s ease, border-color .3s ease;
+}
+
+.interactive-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(53,209,138,.45);
+}
