@@ -1,16 +1,54 @@
-# React + Vite
+# ServeEase frontend (React + Vite)
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+## Folder structure
 
-Currently, two official plugins are available:
+```text
+serveease/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/       # Shared UI components (future extraction)
+│   ├── data/             # Static demo data (future extraction)
+│   ├── pages/
+│   │   ├── AuthPage.jsx  # Login and registration screens
+│   │   ├── Dashboard.jsx # Customer / Provider / Admin dashboards
+│   │   └── Dashboard.css
+│   ├── App.jsx           # Landing page and lightweight URL routing
+│   ├── App.css           # Landing page styles
+│   ├── Auth.css          # Login / registration styles
+│   ├── index.css         # Global styles and curved roadmap
+│   └── main.jsx
+├── package.json
+└── vite.config.js
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Install / run
 
-## React Compiler
+Keep your existing `package.json` and `vite.config.js`. This source uses the dependencies already used by the project:
+- react, react-dom
+- motion
+- lucide-react
+- vite
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev -- --host 0.0.0.0
+npm run build
+```
 
-## Expanding the Oxlint configuration
+## Routes
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- `/` — premium ServeEase landing page
+- `/login` — login UI with Customer / Provider / Administrator role selection
+- `/register` — registration UI with role selection
+- `/customer` — Customer dashboard
+- `/provider` — Service Provider dashboard
+- `/admin` — Admin dashboard
+
+The landing page now has visible Log in and Get started links in the header, plus three workspace entry cards near the bottom.
+
+## Demo behaviour and important limitation
+
+The login/register form is a frontend-only demo. Submitting the form stores a demo profile in `sessionStorage` and opens the selected role dashboard. It does **not** authenticate a real user, create a database account, or enforce role permissions. Connect the forms to your Express API and add backend authorization before production.
+
+The dashboard currently uses sample data and React state. Changes reset on refresh and are not shared between users until a backend/database is integrated.

@@ -5,6 +5,8 @@ import {
   useReducedMotion,
 } from 'motion/react'
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, CheckCircle2, Clock3, MapPin, Menu, ShieldCheck, Sparkles, Star, Wrench, Zap, Wind, Paintbrush, Truck, Hammer, Droplets, Home, X, Search, UserCheck, CalendarCheck } from "lucide-react";import './App.css'
+import Dashboard from './pages/Dashboard.jsx'
+import AuthPage from './pages/AuthPage.jsx'
 
 
 const services = [
@@ -470,9 +472,12 @@ function Header() {
         <a href="#reviews" onClick={closeMenu}>Reviews</a>
       </nav>
 
-      <a href="#booking" className="header-cta">
-        Get started <ArrowUpRight size={16} />
-      </a>
+      <div className="header-auth-actions">
+        <a href="/login" className="header-login">Log in</a>
+        <a href="/register" className="header-cta">
+          Get started <ArrowUpRight size={16} />
+        </a>
+      </div>
 
       <button
         className="mobile-menu-button"
@@ -512,6 +517,16 @@ function App() {
 
   if (!introChecked) {
     return <div className="app-loading" />
+  }
+
+  const currentPath = window.location.pathname.replace(/\/$/, '') || '/'
+  if (currentPath === '/login' || currentPath === '/register') {
+    return <AuthPage mode={currentPath === '/login' ? 'login' : 'register'} />
+  }
+
+  const dashboardMatch = currentPath.match(/^\/(customer|provider|admin)$/)
+  if (dashboardMatch) {
+    return <Dashboard role={dashboardMatch[1]} />
   }
 
   return (
@@ -872,6 +887,51 @@ function App() {
                   </article>
                 </Reveal>
               ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="role-entry-section">
+          <div className="page-container">
+            <div className="role-entry-heading">
+              <span className="eyebrow"><span /> STEP INTO SERVEEASE</span>
+              <h2>One platform. <em>Three experiences.</em></h2>
+              <p>Explore the dedicated workspace for every role in the service journey.</p>
+            </div>
+            <div className="role-entry-grid">
+              <a href="/customer"><span>01 / CUSTOMER</span><strong>Find the help you need.</strong><small>Discover services, book appointments and follow every update.</small><b>Enter customer space <ArrowUpRight size={15} /></b></a>
+              <a href="/provider"><span>02 / PROVIDER</span><strong>Grow your service business.</strong><small>Manage requests, services, schedules and customer experiences.</small><b>Enter provider space <ArrowUpRight size={15} /></b></a>
+              <a href="/admin"><span>03 / ADMIN</span><strong>Oversee the ecosystem.</strong><small>Review providers, monitor bookings and maintain platform quality.</small><b>Enter admin space <ArrowUpRight size={15} /></b></a>
+            </div>
+          </div>
+        </section>
+
+        <section className="role-access-section" id="workspaces">
+          <div className="page-container">
+            <div className="role-access-heading">
+              <span className="eyebrow"><span /> SERVEEASE WORKSPACES</span>
+              <h2>One platform. <em>Three experiences.</em></h2>
+              <p>Choose the workspace that matches the way you use ServeEase.</p>
+            </div>
+            <div className="role-access-grid">
+              <a className="role-access-card" href="/login?role=customer">
+                <span className="role-access-number">01 / CUSTOMER</span>
+                <h3>Find help for home.</h3>
+                <p>Discover trusted services, request appointments and follow every booking.</p>
+                <span className="role-access-link">Customer workspace <ArrowUpRight size={16}/></span>
+              </a>
+              <a className="role-access-card" href="/login?role=provider">
+                <span className="role-access-number">02 / PROVIDER</span>
+                <h3>Grow your service.</h3>
+                <p>Manage your offerings, availability and incoming customer requests.</p>
+                <span className="role-access-link">Provider workspace <ArrowUpRight size={16}/></span>
+              </a>
+              <a className="role-access-card" href="/login?role=admin">
+                <span className="role-access-number">03 / ADMIN</span>
+                <h3>Oversee the platform.</h3>
+                <p>Review provider applications, monitor bookings and manage categories.</p>
+                <span className="role-access-link">Admin workspace <ArrowUpRight size={16}/></span>
+              </a>
             </div>
           </div>
         </section>

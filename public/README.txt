@@ -1,0 +1,1 @@
+Place public static files here. Vite serves this directory at the site root.\n
