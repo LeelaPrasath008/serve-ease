@@ -1,0 +1,456 @@
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  color: #171a19;
+  background: #fbfaf6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 320px;
+}
+
+::selection {
+  color: #171a19;
+  background: #e3ca96;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #c6a66b;
+  outline-offset: 4px;
+}
+
+/* =========================================
+   SERVEEASE - CURVED BOOKING ROADMAP
+========================================= */
+
+.se-roadmap {
+  position: relative;
+  overflow: hidden;
+  padding: 110px 6% 100px;
+  background:
+    radial-gradient(
+      ellipse at 50% 45%,
+      rgba(25, 105, 77, 0.13),
+      transparent 65%
+    ),
+    #07120f;
+  color: #f5f5ed;
+}
+
+.roadmap-heading {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  margin: 0 auto 75px;
+  text-align: center;
+}
+
+.roadmap-eyebrow {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: #c7a65b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.roadmap-heading h2 {
+  margin: 0;
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(36px, 4.5vw, 62px);
+  line-height: 1.15;
+  font-weight: 600;
+}
+
+.roadmap-heading h2 span {
+  color: #c7a65b;
+}
+
+.roadmap-heading p {
+  max-width: 550px;
+  margin: 20px auto 0;
+  color: #aab9b1;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+/* Route container */
+
+.roadmap-track {
+  position: relative;
+  max-width: 1120px;
+  min-height: 590px;
+  margin: 0 auto;
+}
+
+.roadmap-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.roadmap-path-base,
+.roadmap-path-progress {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.roadmap-path-base {
+  stroke: rgba(199, 166, 91, 0.16);
+  stroke-width: 3;
+  stroke-dasharray: 7 11;
+}
+
+.roadmap-path-progress {
+  stroke: url(#roadmapGradient);
+  stroke-width: 4;
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  filter: drop-shadow(0 0 7px rgba(33, 166, 122, 0.45));
+  transition: stroke-dashoffset 4s cubic-bezier(.65, 0, .35, 1);
+}
+
+.roadmap-started .roadmap-path-progress {
+  stroke-dashoffset: 0;
+}
+
+/* Milestone grid */
+
+.roadmap-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 245px 245px;
+  column-gap: 50px;
+  row-gap: 85px;
+  min-height: 575px;
+}
+
+.roadmap-milestone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  width: 100%;
+  max-width: 390px;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(35px) scale(0.96);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(.2, .8, .2, 1),
+    filter 0.8s ease;
+  transition-delay: var(--step-delay);
+}
+
+.roadmap-milestone.roadmap-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+}
+
+.roadmap-milestone.top-left {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  align-self: center;
+}
+
+.roadmap-milestone.top-right {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  align-self: center;
+}
+
+.roadmap-milestone.bottom-right {
+  grid-column: 2;
+  grid-row: 2;
+  justify-self: end;
+  align-self: center;
+  flex-direction: row-reverse;
+  text-align: right;
+}
+
+.roadmap-milestone.bottom-left {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: start;
+  align-self: center;
+}
+
+/* Number nodes */
+
+.roadmap-node {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid #c7a65b;
+  border-radius: 50%;
+  background: #10251d;
+  box-shadow:
+    0 0 0 7px rgba(199, 166, 91, 0.07),
+    0 0 25px rgba(199, 166, 91, 0.12);
+  color: #e5c878;
+  font-size: 15px;
+  font-weight: 700;
+  transition: 0.4s ease;
+}
+
+.roadmap-milestone.roadmap-visible .roadmap-node {
+  box-shadow:
+    0 0 0 8px rgba(199, 166, 91, 0.09),
+    0 0 30px rgba(199, 166, 91, 0.3);
+}
+
+/* Cards */
+
+.roadmap-card {
+  flex: 1;
+  min-width: 0;
+  padding: 25px 24px;
+  border: 1px solid rgba(180, 205, 190, 0.13);
+  border-radius: 16px;
+  background: rgba(18, 39, 31, 0.88);
+  backdrop-filter: blur(15px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.18);
+  transition:
+    border-color 0.35s ease,
+    transform 0.35s ease,
+    background 0.35s ease;
+}
+
+.roadmap-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(199, 166, 91, 0.55);
+  background: rgba(24, 52, 41, 0.96);
+}
+
+.roadmap-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 17px;
+}
+
+.roadmap-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  color: #d8bb70;
+  background: rgba(199, 166, 91, 0.1);
+}
+
+.roadmap-step-label {
+  color: #9aab9e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.roadmap-card h3 {
+  margin: 0 0 10px;
+  color: #f5f5ed;
+  font-family: var(--serif, Georgia, serif);
+  font-size: clamp(19px, 2vw, 24px);
+  font-weight: 600;
+}
+
+.roadmap-card p {
+  margin: 0;
+  color: #aab9b1;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.roadmap-card-line {
+  width: 38px;
+  height: 2px;
+  margin-top: 19px;
+  background: #c7a65b;
+  border-radius: 10px;
+}
+
+.roadmap-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 25px;
+  text-align: center;
+}
+
+.roadmap-footer p {
+  margin: 0;
+  color: #c7d2ca;
+  font-size: 14px;
+}
+
+.roadmap-footer-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #c7a65b;
+  box-shadow: 0 0 12px rgba(199, 166, 91, 0.7);
+}
+
+/* =========================================
+   MOBILE ROADMAP
+========================================= */
+
+@media (max-width: 700px) {
+  .se-roadmap {
+    padding: 75px 18px 65px;
+  }
+
+  .roadmap-heading {
+    margin-bottom: 45px;
+  }
+
+  .roadmap-heading h2 {
+    font-size: 36px;
+  }
+
+  .roadmap-heading p {
+    font-size: 14px;
+  }
+
+  .roadmap-track {
+    min-height: auto;
+    max-width: 500px;
+    padding: 5px 0;
+  }
+
+  .roadmap-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    min-height: auto;
+    padding: 5px 0;
+  }
+
+  /* Vertical winding route on mobile */
+
+  .roadmap-svg {
+    width: 55px;
+    height: calc(100% - 30px);
+    left: 0;
+    top: 15px;
+    overflow: visible;
+  }
+
+  .roadmap-path-base,
+  .roadmap-path-progress {
+    stroke-width: 3;
+  }
+
+  .roadmap-svg path {
+    transform: scaleX(0.055);
+    transform-origin: left center;
+  }
+
+  .roadmap-path-base {
+    d: path("M 500 0 C 50 100, 950 180, 500 280 C 50 380, 950 480, 500 580");
+  }
+
+  .roadmap-path-progress {
+    d: path("M 500 0 C 50 100, 950 180, 500 280 C 50 380, 950 480, 500 580");
+  }
+
+  .roadmap-milestone,
+  .roadmap-milestone.top-left,
+  .roadmap-milestone.top-right,
+  .roadmap-milestone.bottom-left,
+  .roadmap-milestone.bottom-right {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-self: auto;
+    align-self: auto;
+    gap: 15px;
+    max-width: none;
+    text-align: left;
+  }
+
+  .roadmap-node {
+    position: relative;
+    z-index: 2;
+    width: 46px;
+    height: 46px;
+    margin-top: 10px;
+    font-size: 12px;
+  }
+
+  .roadmap-card {
+    padding: 19px 17px;
+  }
+
+  .roadmap-icon {
+    width: 37px;
+    height: 37px;
+  }
+
+  .roadmap-card h3 {
+    font-size: 20px;
+  }
+
+  .roadmap-card p {
+    font-size: 13px;
+  }
+
+  .roadmap-footer {
+    margin-top: 35px;
+  }
+
+  .roadmap-footer p {
+    font-size: 12px;
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .roadmap-milestone,
+  .roadmap-path-progress,
+  .roadmap-card {
+    transition: none !important;
+  }
+
+  .roadmap-milestone {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+
+  .roadmap-path-progress {
+    stroke-dashoffset: 0;
+  }
+}
