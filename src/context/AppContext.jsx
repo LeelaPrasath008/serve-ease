@@ -420,11 +420,11 @@ export function AppProvider({ children }) {
   const [toast, setToast] = useState(null);
 
   useEffect(() => {
-    if (user) localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(user));
+    if (user) { try { localStorage.setItem(STORAGE_KEYS.user, JSON.stringify(user)); } catch {} }
     else localStorage.removeItem(STORAGE_KEYS.user);
   }, [user]);
 
-  useEffect(() => { localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users)); }, [users]);
+  useEffect(() => { try { localStorage.setItem(STORAGE_KEYS.users, JSON.stringify(users)); } catch {} }, [users]);
   useEffect(() => { localStorage.setItem(STORAGE_KEYS.idCounters, JSON.stringify(idCounters)); }, [idCounters]);
   useEffect(() => { localStorage.setItem(STORAGE_KEYS.services, JSON.stringify(services)); }, [services]);
   useEffect(() => { localStorage.setItem(STORAGE_KEYS.bookings, JSON.stringify(bookings)); }, [bookings]);

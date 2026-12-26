@@ -4,6 +4,7 @@ import { useApp } from "./context/AppContext";
 import HomePage from "./pages/home/HomePage";
 import AuthPage from "./pages/auth/AuthPage";
 import DashboardLayout from "./layouts/DashboardLayout";
+import ProviderVerificationGate from "./pages/provider/ProviderVerificationGate";
 
 import {
   CustomerDashboard, DiscoverServices, ProviderDetails,
@@ -33,6 +34,10 @@ function Protected({ role, children }) {
   const { user } = useApp();
   if (!user) return <Navigate to="/login" replace />;
   if (user.role !== role) return <Navigate to={`/${user.role}`} replace />;
+  // Providers must complete full-page document verification before accessing their dashboard
+  if (role === "provider" && (user.verificationStatus !== "Verified" || !user.verifiedProviderId)) {
+    return <Navigate to="/provider/verify" replace />;
+  }
   return children;
 }
 
@@ -48,6 +53,7 @@ export default function App() {
       <Route path="/register" element={<AuthPage mode="register" />} />
       <Route path="/verify-id" element={<VerifyProviderIdPage />} />
       <Route path="/provider-profile/:id" element={<PublicProviderProfile />} />
+      <Route path="/provider/verify" element={<ProviderVerificationGate />} />
 
       <Route path="/customer" element={<RoleLayout role="customer" />}>
         <Route index element={<CustomerDashboard />} />

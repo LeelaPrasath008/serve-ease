@@ -9,6 +9,7 @@ import {
 import { useApp } from "../../context/AppContext";
 import { categories } from "../../data/providers";
 import VerifiedBadge from "../../components/common/VerifiedBadge";
+import ProviderDocUploadCard from "../../components/common/ProviderDocUploadCard";
 import ProviderCard from "../../components/common/ProviderCard";
 import Logo from "../../components/common/Logo";
 import {
@@ -403,76 +404,16 @@ export function ProviderDigitalProfile() {
       </motion.div>
 
       {/* Verification Status Action Box (Separate from Service Approval!) */}
-      <div className="panel verification-banner-box" style={{ padding: 22, marginBottom: 24 }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 14 }}>
-          <div>
-            <span className="section-topline" style={{ marginBottom: 6 }}>PROFILE VERIFICATION STATUS (SVPI)</span>
-            {isVerified ? (
-              <p style={{ margin: 0 }}>
-                Your professional identity is <strong>Verified</strong> (ID: <strong className="gold">{user.verifiedProviderId}</strong>). Note: Individual services still require separate Admin approval before appearing to customers.
-              </p>
-            ) : status === "Pending Verification" || status === "Under Review" ? (
-              <p style={{ margin: 0 }}>
-                <Clock size={15} style={{ display: "inline", marginRight: 6, color: "#e5c77c" }} />
-                Your profile verification is currently <strong>{status}</strong>. Once approved by Admin, your permanent <code>SE-PRV-YYYY-XXXX</code> ID will be generated automatically.
-              </p>
-            ) : (
-              <>
-                <p style={{ margin: "0 0 8px" }}>
-                  {status === "Rejected"
-                    ? `Your previous verification was rejected: "${user?.verificationReason || "Please update details"}". Update your info and resubmit below.`
-                    : "Submit your professional profile for Admin verification to earn your ServeEase Verified badge and unique Provider ID."}
-                </p>
-                <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 10 }}>
-                  <input
-                    className="filter-input-sm"
-                    style={{ flex: 1, minWidth: 240 }}
-                    value={evidence}
-                    onChange={(e) => setEvidence(e.target.value)}
-                    placeholder="Demo verification note (e.g., Trade license / ID reference)"
-                  />
-                  <div style={{ width: "100%", display: "grid", gap: 10, marginTop: 10 }}>
-                    <div className="form-two-col">
-                      <select className="filter-input-sm" value={docType} onChange={(e) => setDocType(e.target.value)}>
-                        <option>Government ID (Demo)</option>
-                        <option>Trade / Skill License</option>
-                        <option>Address Proof</option>
-                        <option>Business Registration</option>
-                      </select>
-                      <input className="filter-input-sm" value={docRef} onChange={(e) => setDocRef(e.target.value)} placeholder="Document Ref / ID Number" />
-                    </div>
-                    <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-                      <label className="btn btn-outline" style={{ cursor: "pointer", padding: "9px 14px", fontSize: "0.84rem" }}>
-                        <Upload size={15} /> {docFileName || "Attach Demo File"}
-                        <input
-                          type="file"
-                          style={{ display: "none" }}
-                          onChange={(e) => setDocFileName(e.target.files?.[0]?.name || "")}
-                        />
-                      </label>
-                      <button type="button" className="btn btn-outline" style={{ padding: "9px 14px", fontSize: "0.84rem" }} onClick={addDemoDoc}>
-                        + Add Document
-                      </button>
-                    </div>
-                    {docs.length > 0 && (
-                      <div className="doc-chips-list">
-                        {docs.map((d) => (
-                          <span key={d.id} className="doc-chip">
-                            <FileText size={13} /> {d.type}: <strong>{d.fileName}</strong> ({d.refNumber})
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                  <button type="button" className="btn btn-primary" onClick={() => submitProviderVerification(evidence, docs)}>
-                    <ShieldCheck size={16} /> {status === "Rejected" ? "Resubmit Verification" : "Submit for Verification"}
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
+      {isVerified ? (
+        <div className="panel verification-banner-box" style={{ padding: 20, marginBottom: 24 }}>
+          <span className="section-topline" style={{ marginBottom: 6 }}>PROFILE VERIFICATION STATUS (SVPI)</span>
+          <p style={{ margin: 0 }}>
+            Your professional identity is <strong>Verified</strong> (ID: <strong className="gold">{user.verifiedProviderId}</strong>). Note: Individual services still require separate Admin approval before appearing to customers.
+          </p>
         </div>
-      </div>
+      ) : (
+        <ProviderDocUploadCard />
+      )}
 
       {/* Edit Profile Drawer */}
       <AnimatePresence>
@@ -661,6 +602,7 @@ export function AdminProviderVerification() {
 
   const [filter, setFilter] = useState("All");
   const [inspecting, setInspecting] = useState(null);
+  const [viewingDoc, setViewingDoc] = useState(null);
   const [docsChecked, setDocsChecked] = useState(false);
   const [rejectMode, setRejectMode] = useState(false);
   const [reason, setReason] = useState("");
@@ -811,11 +753,31 @@ export function AdminProviderVerification() {
                   <div style={{ display: "grid", gap: 8 }}>
                     {inspecting.verificationDocuments.map((doc) => (
                       <div key={doc.id} className="inspect-doc-row">
-                        <div>
-                          <strong>{doc.type}</strong>
-                          <small className="muted" style={{ display: "block" }}>{doc.fileName} · Ref: {doc.refNumber}</small>
+                        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+                          {doc.previewUrl ? (
+                            <img
+                              src={doc.previewUrl}
+                              alt={doc.type}
+                              style={{ width: 54, height: 38, objectFit: "cover", borderRadius: 6, border: "1px solid var(--border)" }}
+                            />
+                          ) : (
+                            <FileText size={18} className="gold" />
+                          )}
+                          <div>
+                            <strong>{doc.type}</strong>
+                            <small className="muted" style={{ display: "block" }}>{doc.fileName} · Ref: {doc.refNumber}</small>
+                          </div>
                         </div>
-                        <span className="status-pill status-completed">Attached</span>
+                        <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+                          <button
+                            type="button"
+                            className="btn btn-outline"
+                            style={{ padding: "6px 11px", fontSize: "0.76rem", minHeight: 32 }}
+                            onClick={() => setViewingDoc(doc)}
+                          >
+                            <Eye size={13} /> View
+                          </button>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -876,6 +838,85 @@ export function AdminProviderVerification() {
                 )}
                 <button type="button" className="btn btn-outline" onClick={() => setInspecting(null)}>
                   Close
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Document Viewer Lightbox Modal */}
+      <AnimatePresence>
+        {viewingDoc && (
+          <motion.div
+            className="demo-modal-backdrop"
+            style={{ zIndex: 1100 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setViewingDoc(null)}
+          >
+            <motion.div
+              className="doc-viewer-modal panel"
+              initial={{ scale: 0.92, y: 16 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.92, y: 10 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="inspect-modal-header">
+                <div>
+                  <span className="section-topline" style={{ marginBottom: 4 }}>DOCUMENT VIEWER</span>
+                  <h3 style={{ margin: 0 }}>{viewingDoc.type}</h3>
+                  <small className="muted">{viewingDoc.fileName} · Ref: {viewingDoc.refNumber}</small>
+                </div>
+                <button type="button" className="eye-toggle-btn" onClick={() => setViewingDoc(null)} aria-label="Close document viewer">
+                  <X size={20} />
+                </button>
+              </div>
+
+              {viewingDoc.previewUrl && (viewingDoc.mimeType?.startsWith("image/") || viewingDoc.previewUrl.startsWith("data:image/")) ? (
+                <div className="doc-viewer-image-wrap">
+                  <img src={viewingDoc.previewUrl} alt={viewingDoc.type} />
+                </div>
+              ) : viewingDoc.previewUrl && (viewingDoc.mimeType === "application/pdf" || viewingDoc.previewUrl.startsWith("data:application/pdf")) ? (
+                <div className="doc-viewer-image-wrap" style={{ height: "58vh" }}>
+                  <iframe
+                    src={viewingDoc.previewUrl}
+                    title={viewingDoc.type}
+                    style={{ width: "100%", height: "100%", border: 0, background: "#fff" }}
+                  />
+                </div>
+              ) : (
+                <div className="doc-viewer-sheet">
+                  <div className="doc-sheet-badge"><FileText size={32} className="gold" /></div>
+                  <h3 style={{ margin: "10px 0 4px" }}>{viewingDoc.type}</h3>
+                  <p className="muted" style={{ margin: "0 0 16px", fontSize: "0.86rem" }}>
+                    File: <strong>{viewingDoc.fileName}</strong>
+                  </p>
+                  <div className="doc-sheet-meta">
+                    <div><small className="muted">Provider</small><strong>{inspecting?.name || "—"}</strong></div>
+                    <div><small className="muted">Reference ID</small><strong style={{ fontFamily: "monospace" }}>{viewingDoc.refNumber}</strong></div>
+                    <div><small className="muted">Uploaded On</small><strong>{viewingDoc.uploadedAt || "2026-12-25"}</strong></div>
+                    <div><small className="muted">Status</small><strong className="gold">Ready for Review</strong></div>
+                  </div>
+                  <small className="muted" style={{ display: "block", marginTop: 16, fontSize: "0.75rem" }}>
+                    Frontend Demo Document Preview (Upload an image file as a provider to see a live image preview here).
+                  </small>
+                </div>
+              )}
+
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 10, flexWrap: "wrap", marginTop: 16 }}>
+                {viewingDoc.previewUrl ? (
+                  <a
+                    href={viewingDoc.previewUrl}
+                    download={viewingDoc.fileName || "document"}
+                    className="btn btn-outline"
+                  >
+                    Download Uploaded File
+                  </a>
+                ) : <span />}
+                <button type="button" className="btn btn-primary" onClick={() => setViewingDoc(null)}>
+                  Close Document
                 </button>
               </div>
             </motion.div>
