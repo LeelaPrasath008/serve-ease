@@ -1,11 +1,14 @@
-
 export const categories = [
-  { id: "cleaning", name: "Home Cleaning", icon: "Sparkles", description: "A spotless home, without the effort" },
-  { id: "plumbing", name: "Plumbing", icon: "Wrench", description: "Repairs that keep things flowing" },
-  { id: "electrical", name: "Electrical", icon: "Zap", description: "Safe and reliable electrical work" },
-  { id: "painting", name: "Painting", icon: "Paintbrush", description: "Give your space a fresh look" },
-  { id: "appliance", name: "Appliance Repair", icon: "Refrigerator", description: "Get your appliances working again" },
-  { id: "gardening", name: "Gardening", icon: "Trees", description: "Beautiful outdoor spaces" }
+  { id: "cleaning", name: "Home Cleaning", icon: "Sparkles", description: "Deep home, kitchen & bathroom cleaning without the effort" },
+  { id: "plumbing", name: "Plumbing", icon: "Wrench", description: "Leak detection, pipe repairs & bathroom fittings" },
+  { id: "electrical", name: "Electrical", icon: "Zap", description: "Safe wiring, switchboards, fans & inverter setup" },
+  { id: "painting", name: "Painting", icon: "Paintbrush", description: "Interior, exterior & textured wall finishes" },
+  { id: "appliance", name: "Appliance Repair", icon: "Refrigerator", description: "AC, washing machine, fridge & microwave servicing" },
+  { id: "beauty", name: "Beauty & Wellness", icon: "Scissors", description: "At-home salon, grooming & relaxing spa therapies" },
+  { id: "gardening", name: "Gardening", icon: "Trees", description: "Lawn care, terrace gardens & landscaping" },
+  { id: "carpentry", name: "Carpentry", icon: "Hammer", description: "Furniture repair, door locks & custom woodwork" },
+  { id: "moving", name: "Moving Services", icon: "Truck", description: "Safe packing, loading & local house shifting" },
+  { id: "other", name: "Other Local Services", icon: "Grid", description: "Pest control, handyman tasks & custom home help" }
 ];
 
 export const providers = [
@@ -29,7 +32,7 @@ export const providers = [
     id: "p2",
     name: "Suresh Raj",
     title: "Home Maintenance Expert",
-    category: "plumbing",
+    category: "carpentry",
     rating: 4.8,
     reviews: 94,
     experience: "6 years",
@@ -38,8 +41,8 @@ export const providers = [
     distance: "3.4 km",
     available: true,
     image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700",
-    about: "Friendly and reliable home maintenance specialist offering quality plumbing services.",
-    skills: ["Tap repair", "Drain cleaning", "Pipe installation"]
+    about: "Friendly and reliable home maintenance & carpentry specialist offering precision woodwork and repairs.",
+    skills: ["Door locks", "Furniture repair", "Custom shelving"]
   },
   {
     id: "p3",

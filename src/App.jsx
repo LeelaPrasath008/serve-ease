@@ -1,4 +1,3 @@
-
 import { Navigate, Route, Routes } from "react-router-dom";
 import { useApp } from "./context/AppContext";
 
@@ -8,18 +7,27 @@ import DashboardLayout from "./layouts/DashboardLayout";
 
 import {
   CustomerDashboard, DiscoverServices, ProviderDetails,
-  MyBookings, CustomerProfile, Favourites
+  MyBookings, Favourites
 } from "./pages/customer/CustomerPages";
 
 import {
   ProviderDashboard, BookingRequests, ManageServices,
-  Availability, ProviderProfile
+  Availability
 } from "./pages/provider/ProviderPages";
 
 import {
   AdminDashboard, ManageProviders, ManageCustomers,
   ManageBookings, ManageComplaints
 } from "./pages/admin/AdminPages";
+
+import {
+  CustomerDigitalProfile,
+  ProviderDigitalProfile,
+  AdminDigitalProfile,
+  AdminProviderVerification,
+  PublicProviderProfile,
+  VerifyProviderIdPage
+} from "./pages/profiles/DigitalProfiles";
 
 function Protected({ role, children }) {
   const { user } = useApp();
@@ -38,6 +46,8 @@ export default function App() {
       <Route path="/" element={<HomePage />} />
       <Route path="/login" element={<AuthPage mode="login" />} />
       <Route path="/register" element={<AuthPage mode="register" />} />
+      <Route path="/verify-id" element={<VerifyProviderIdPage />} />
+      <Route path="/provider-profile/:id" element={<PublicProviderProfile />} />
 
       <Route path="/customer" element={<RoleLayout role="customer" />}>
         <Route index element={<CustomerDashboard />} />
@@ -45,7 +55,7 @@ export default function App() {
         <Route path="providers/:id" element={<ProviderDetails />} />
         <Route path="bookings" element={<MyBookings />} />
         <Route path="favourites" element={<Favourites />} />
-        <Route path="profile" element={<CustomerProfile />} />
+        <Route path="profile" element={<CustomerDigitalProfile />} />
       </Route>
 
       <Route path="/provider" element={<RoleLayout role="provider" />}>
@@ -53,15 +63,17 @@ export default function App() {
         <Route path="requests" element={<BookingRequests />} />
         <Route path="services" element={<ManageServices />} />
         <Route path="availability" element={<Availability />} />
-        <Route path="profile" element={<ProviderProfile />} />
+        <Route path="profile" element={<ProviderDigitalProfile />} />
       </Route>
 
       <Route path="/admin" element={<RoleLayout role="admin" />}>
         <Route index element={<AdminDashboard />} />
+        <Route path="verifications" element={<AdminProviderVerification />} />
         <Route path="providers" element={<ManageProviders />} />
         <Route path="customers" element={<ManageCustomers />} />
         <Route path="bookings" element={<ManageBookings />} />
         <Route path="complaints" element={<ManageComplaints />} />
+        <Route path="profile" element={<AdminDigitalProfile />} />
       </Route>
 
       <Route path="*" element={<Navigate to="/" replace />} />
